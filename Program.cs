@@ -123,6 +123,19 @@ namespace BinarySearchTreeBTS
             PrintTree(root.Left, space);
         }
 
+        private BinarySearchTreeNode<T> BinarySearch(BinarySearchTreeNode<T> node, T value)
+        {
+            if (node == null || node.Value.CompareTo(value) == 0)
+                return node;
+
+            if(node.Value.CompareTo(value) > 0) return BinarySearch(node.Left, value);
+            else
+              return BinarySearch(node.Right, value);
+        }
+        public bool BinarySearch(T value)
+        {
+            return BinarySearch(Root, value) != null;
+        }
     }
 
 
@@ -143,6 +156,9 @@ namespace BinarySearchTreeBTS
             bst.Insert(20);
             bst.Insert(50);
             bst.PrintTree();
+
+            Console.WriteLine("\nDoes the BST contain 79? " + bst.BinarySearch(45)); 
+            Console.WriteLine("Does the BST contain 100? " + bst.BinarySearch(10)); 
 
             Console.WriteLine("\nInOrder Traversal:");
             bst.InOrderTraversal();
